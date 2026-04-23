@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>KLiPD by BMG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── TOKENS ────────────────────────────────────────── */
+    :root {
+      --blue:      #1847E8;
+      --blue-d:    #1238c0;
+      --blue-l:    #2558f5;
+      --orange:    #F5A623;
+      --orange-d:  #d48c10;
+      --white:     #ffffff;
+      --off:       #f4f6ff;
+      --text:      #0d1b4b;
+      --muted:     #7a88b8;
+      --border:    #dde3f7;
+      --surface:   #ffffff;
+      --danger:    #e83418;
+      --green:     #22c55e;
+      --radius:    16px;
+      --font-d:    'Barlow Condensed', sans-serif;
+      --font-b:    'DM Sans', sans-serif;
+      --shadow:    0 4px 24px rgba(24,71,232,0.10);
+      --shadow-lg: 0 8px 40px rgba(24,71,232,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; height: 100%; }
+    body {
+      font-family: var(--font-b);
+      background: var(--off);
+      color: var(--text);
+      height: 100%;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── PHONE SHELL ───────────────────────────────────── */
+    .phone {
+      width: 390px;
+      height: 844px;
+      max-width: 100vw;
+      max-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--off);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── SCREENS ───────────────────────────────────────── */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease, transform .35s ease;
+      transform: translateX(30px);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .screen.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(0);
+    }
+    .screen.slide-left { transform: translateX(-30px); }
+
+    /* ─── SPLASH ────────────────────────────────────────── */
+    #splash {
+      background: var(--blue);
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .splash-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, #2558f5 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, #0f2d9e 0%, transparent 55%);
+    }
+    .splash-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      animation: splashIn .8s ease both;
+    }
+    @keyframes splashIn {
+      from { opacity: 0; transform: scale(.9) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .splash-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .splash-brand-logo {
+      width: min(200px, 52vw);
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 22%;
+      display: block;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+      animation: splashIn .8s .15s ease both;
+    }
+    .splash-shop {
+      margin-top: 40px;
+      text-align: center;
+      animation: splashIn .8s .35s ease both;
+    }
+    .splash-shop-name {
+      font-family: var(--font-d);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.06em;
+    }
+    .splash-shop-loc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+    .splash-cta {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 0 32px;
+      animation: splashIn .8s .5s ease both;
+    }
+    .btn-white {
+      width: 100%;
+      padding: 15px;
+      background: var(--white);
+      color: var(--blue);
+      font-family: var(--font-b);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-white:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+    .btn-ghost-white {
+      width: 100%;
+      padding: 14px;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-family: var(--font-b);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-ghost-white:hover { border-color: rgba(255,255,255,0.7); color: white; }
+    .powered-by {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .powered-by a {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: none;
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.35);
+      transition: color .15s, border-color .15s;
+    }
+    .powered-by a:hover {
+      color: #fff;
+      border-bottom-color: rgba(255,255,255,0.75);
+    }
+
+    /* ─── LOGIN ─────────────────────────────────────────── */
+    #login {
+      background: var(--blue);
+      overflow: hidden;
+    }
+    .login-top {
+      background: var(--blue);
+      padding: 60px 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-top::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -10%; right: -10%;
+      height: 80px;
+      background: var(--off);
+      border-radius: 50% 50% 0 0;
+    }
+    .login-logo-small {
+      margin-bottom: 10px;
+    }
+    .login-logo-small img {
+      height: 44px;
+      width: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .login-title {
+      font-family: var(--font-d);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+    .login-sub { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .login-body {
+      background: var(--off);
+      flex: 1;
+      padding: 48px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .input-field {
+      padding: 13px 16px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: var(--font-b);
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s;
+    }
+    .input-field:focus { border-color: var(--blue); }
+    .btn-blue {
+      width: 100%;
+      padding: 15px;
+      background: var(--blue);
+      color: var(--white);
+      font-family: var(--font-b);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .15s, transform .15s;
+      margin-top: 4px;
+    }
+    .btn-blue:hover { background: var(--blue-d); transform: translateY(-1px); }
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .login-divider::before, .login-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .btn-outline {
+      width: 100%;
+      padding: 14px;
+      background: transparent;
+      color: var(--blue);
+      font-family: var(--font-b);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1.5px solid var(--blue);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .btn-outline:hover { background: var(--blue); color: white; }
+    .demo-hint {
+      background: #fff8ed;
+      border: 1px solid #f5d08a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: #7a5a10;
+      line-height: 1.5;
+    }
+    .demo-hint strong { color: var(--orange-d); }
+
+    /* ─── NAV BAR ───────────────────────────────────────── */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-back {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .15s;
+    }
+    .nav-back:hover { border-color: var(--blue); color: var(--blue); }
+    .nav-title-text { font-weight: 600; font-size: 0.95rem; }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-logo img {
+      height: 30px;
+      width: auto;
+      display: block;
+      border-radius: 7px;
+    }
+    .nav-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ─── CUSTOMER HOME ─────────────────────────────────── */
+    #customer-home { background: var(--off); }
+    .shop-hero {
+      background: var(--blue);
+      padding: 20px 20px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .shop-hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .shop-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+    .shop-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-d);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .shop-hero-name {
+      font-family: var(--font-d);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .shop-hero-sub { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .shop-hero-badges {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+    }
+    .badge {
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .badge-green { background: rgba(34,197,94,0.2); color: #86efac; }
+    .badge-white { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); }
+
+    .section-pad { padding: 20px 20px 0; }
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .view-toggle {
+      display: flex;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      margin: 16px 20px 0;
+    }
+    .toggle-btn {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-b);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .toggle-btn.active { background: var(--blue); color: white; font-weight: 600; }
+
+    /* ─── CHAIR LAYOUT ──────────────────────────────────── */
+    .layout-wrap {
+      padding: 0 20px 100px;
+      margin-top: 16px;
+    }
+    .layout-canvas {
+      position: relative;
+      width: 100%;
+      height: 600px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .layout-floor-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-d);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--border);
+      pointer-events: none;
+    }
+    .chair {
+      position: absolute;
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--off);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: box-shadow .2s, border-color .2s, transform .15s;
+      user-select: none;
+    }
+    .chair:active { transform: translate(-50%,-50%) scale(.93); }
+    .chair.available {
+      border-color: var(--blue);
+      background: #eef2ff;
+    }
+    .chair.available:hover {
+      box-shadow: 0 0 0 6px rgba(24,71,232,0.12);
+    }
+    .chair.available::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(24,71,232,0.2);
+      animation: ripple 2.5s ease-out infinite;
+    }
+    @keyframes ripple {
+      0%   { opacity:1; transform:scale(1); }
+      70%  { opacity:0; transform:scale(1.3); }
+      100% { opacity:0; }
+    }
+    .chair.busy { border-color: #fca5a5; background: #fff5f5; opacity:.7; cursor:default; }
+    .chair.empty { border-color: var(--border); border-style: dashed; opacity:.35; cursor:default; }
+    .chair.selected {
+      border-color: var(--orange) !important;
+      background: #fff8ed !important;
+      box-shadow: 0 0 0 6px rgba(245,166,35,0.18) !important;
+      opacity: 1 !important;
+    }
+    .chair.selected::after { display:none; }
+    .chair-init {
+      font-family: var(--font-d);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .chair.busy .chair-init { color: #f87171; }
+    .chair.empty .chair-init { color: var(--border); font-size:.9rem; }
+    .chair-lbl {
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      max-width: 60px;
+      text-align: center;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .chair.available .chair-lbl { color: var(--text); }
+
+    /* legend */
+    .layout-legend {
+      display: flex;
+      gap: 14px;
+      padding: 10px 20px 0;
+    }
+    .leg-item { display:flex; align-items:center; gap:5px; font-size:.72rem; color:var(--muted); }
+    .leg-dot { width:8px; height:8px; border-radius:50%; border:2px solid; }
+    .leg-dot.av { border-color:var(--blue); }
+    .leg-dot.bz { border-color:#f87171; background:#f87171; opacity:.6; }
+    .leg-dot.em { border-color:var(--border); }
+
+    /* ─── BARBER POPUP ──────────────────────────────────── */
+    .overlay {
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(13,27,75,0.5);
+      z-index:290;
+      backdrop-filter: blur(2px);
+    }
+    .overlay.open { display:block; }
+    .bottom-sheet {
+      position:fixed;
+      bottom:-100%;
+      left:0; right:0;
+      background:var(--white);
+      border-radius:24px 24px 0 0;
+      padding:20px 20px 36px;
+      z-index:300;
+      transition: bottom .32s cubic-bezier(.4,0,.2,1);
+      max-width: 390px;
+      margin: 0 auto;
+    }
+    .bottom-sheet.open { bottom:0; }
+    .sheet-handle { width:36px; height:4px; background:var(--border); border-radius:2px; margin:0 auto 20px; }
+    .sheet-barber-row { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .sheet-avatar {
+      width:54px; height:54px;
+      border-radius:50%;
+      background:var(--blue);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-d);
+      font-size:1.5rem; font-weight:700;
+      color:white;
+      flex-shrink:0;
+    }
+    .sheet-name { font-size:1.1rem; font-weight:700; }
+    .sheet-bio  { font-size:0.8rem; color:var(--muted); margin-top:3px; }
+    .sheet-next { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+    .sheet-next span { color:var(--green); font-weight:600; }
+    .sheet-section { font-size:0.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .svc-chips { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px; }
+    .svc-chip {
+      padding:7px 13px;
+      border-radius:100px;
+      border:1.5px solid var(--border);
+      font-size:0.78rem; font-weight:500;
+      color:var(--muted);
+      cursor:pointer;
+      transition:all .15s;
+      background: white;
+    }
+    .svc-chip:hover { border-color:var(--blue); color:var(--blue); }
+    .svc-chip.selected { border-color:var(--orange); color:var(--orange-d); background:#fff8ed; font-weight:600; }
+    .sheet-cta {
+      width:100%;
+      padding:15px;
+      background:var(--blue);
+      color:white;
+      font-family:var(--font-b);
+      font-size:0.95rem; font-weight:700;
+      border:none;
+      border-radius:var(--radius);
+      cursor:pointer;
+      transition:background .15s;
+    }
+    .sheet-cta:hover { background:var(--blue-d); }
+    .sheet-cta:disabled { background:var(--border); color:var(--muted); cursor:default; }
+
+    /* ─── BOOKING CONFIRM ───────────────────────────────── */
+    #booking-confirm { background:var(--off); }
+    .confirm-hero {
+      background:var(--blue);
+      padding:28px 20px 40px;
+      position:relative;
+      overflow:hidden;
+    }
+    .confirm-hero::before {
+      content:'';
+      position:absolute;
+      bottom:-30px; left:-10%; right:-10%;
+      height:60px;
+      background:var(--off);
+      border-radius:50%;
+    }
+    .confirm-check {
+      width:64px; height:64px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.15);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.8rem;
+      margin-bottom:14px;
+    }
+    .confirm-title {
+      font-family:var(--font-d);
+      font-size:2rem; font-weight:800;
+      color:white;
+      letter-spacing:.04em;
+    }
+    .confirm-sub { font-size:.82rem; color:rgba(255,255,255,0.6); margin-top:4px; }
+    .confirm-card {
+      background:white;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      margin:24px 20px 0;
+      overflow:hidden;
+    }
+    .confirm-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:14px 18px;
+      border-bottom:1px solid var(--border);
+    }
+    .confirm-row:last-child { border-bottom:none; }
+    .confirm-row-label { font-size:.78rem; color:var(--muted); font-weight:500; }
+    .confirm-row-value { font-size:.9rem; font-weight:600; }
+    .confirm-actions { padding:20px; display:flex; flex-direction:column; gap:10px; }
+
+    /* ─── ADMIN DASHBOARD ───────────────────────────────── */
+    #admin-home { background:var(--off); }
+    .admin-hero {
+      background:var(--blue);
+      padding:20px 20px 28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .admin-hero::before {
+      content:'';
+      position:absolute;
+      top:-30px; right:-30px;
+      width:120px; height:120px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.07);
+    }
+    .admin-greeting {
+      font-family:var(--font-d);
+      font-size:1.6rem; font-weight:700;
+      color:white;
+      letter-spacing:.04em;
+      position:relative;
+    }
+    .admin-greeting span { color:var(--orange); }
+    .admin-sub { font-size:.8rem; color:rgba(255,255,255,0.55); margin-top:3px; position:relative; }
+    .stats-row {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:16px;
+      position:relative;
+    }
+    .stat-card {
+      background:rgba(255,255,255,0.12);
+      border-radius:12px;
+      padding:12px 10px;
+      text-align:center;
+    }
+    .stat-num {
+      font-family:var(--font-d);
+      font-size:1.8rem; font-weight:800;
+      color:white;
+      line-height:1;
+    }
+    .stat-label { font-size:.65rem; color:rgba(255,255,255,0.55); margin-top:3px; letter-spacing:.04em; }
+
+    .admin-tabs {
+      display:flex;
+      background:white;
+      border-bottom:1px solid var(--border);
+      overflow-x:auto;
+      flex-shrink:0;
+      scrollbar-width:none;
+    }
+    .admin-tabs::-webkit-scrollbar { display:none; }
+    .admin-tab {
+      padding:12px 18px;
+      font-size:.82rem; font-weight:600;
+      color:var(--muted);
+      border:none;
+      background:transparent;
+      cursor:pointer;
+      white-space:nowrap;
+      border-bottom:2.5px solid transparent;
+      transition:all .15s;
+    }
+    .admin-tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+
+    .admin-body { flex:1; overflow-y:auto; }
+
+    /* appointments tab */
+    .appt-list { padding:16px 20px 100px; display:flex; flex-direction:column; gap:10px; }
+    .appt-card {
+      background:white;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      animation:fadeUp .3s ease both;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .appt-time-block {
+      text-align:center;
+      min-width:44px;
+      flex-shrink:0;
+    }
+    .appt-time { font-family:var(--font-d); font-size:1.1rem; font-weight:700; color:var(--blue); line-height:1; }
+    .appt-ampm { font-size:.62rem; color:var(--muted); font-weight:600; letter-spacing:.04em; }
+    .appt-divider { width:1px; height:36px; background:var(--border); flex-shrink:0; }
+    .appt-customer { font-weight:600; font-size:.9rem; }
+    .appt-detail { font-size:.75rem; color:var(--muted); margin-top:2px; }
+    .appt-badge {
+      margin-left:auto;
+      padding:4px 10px;
+      border-radius:100px;
+      font-size:.68rem; font-weight:700;
+      letter-spacing:.04em;
+      flex-shrink:0;
+    }
+    .appt-badge.confirmed { background:#eff6ff; color:var(--blue); }
+    .appt-badge.done      { background:#f0fdf4; color:#16a34a; }
+    .appt-badge.upcoming  { background:#fff8ed; color:var(--orange-d); }
+
+    /* barbers tab */
+    .barber-mgmt { padding:16px 20px 100px; display:flex; flex-direction:column; gap:10px; }
+    .barber-row {
+      background:white;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      animation:fadeUp .3s ease both;
+    }
+    .barber-row-avatar {
+      width:42px; height:42px;
+      border-radius:50%;
+      background:var(--blue);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-d);
+      font-size:1.1rem; font-weight:700;
+      color:white;
+      flex-shrink:0;
+    }
+    .barber-row-name { font-weight:600; font-size:.9rem; }
+    .barber-row-role { font-size:.75rem; color:var(--muted); margin-top:1px; }
+    .barber-status-dot {
+      width:8px; height:8px;
+      border-radius:50%;
+      margin-left:auto;
+      flex-shrink:0;
+    }
+    .barber-status-dot.av { background:var(--green); }
+    .barber-status-dot.bz { background:var(--danger); }
+    .add-btn {
+      width:100%;
+      padding:13px;
+      background:transparent;
+      color:var(--blue);
+      border:1.5px dashed var(--blue);
+      border-radius:var(--radius);
+      font-family:var(--font-b);
+      font-size:.88rem; font-weight:600;
+      cursor:pointer;
+      transition:all .15s;
+      margin-top:4px;
+    }
+    .add-btn:hover { background:var(--blue); color:white; }
+
+    /* layout tab */
+    .layout-admin { padding:16px 20px 100px; }
+    .layout-admin-canvas {
+      position:relative;
+      width:100%;
+      height:440px;
+      background:white;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      overflow:hidden;
+      margin-bottom:14px;
+    }
+    .edit-hint-bar {
+      background:#eff6ff;
+      border:1px solid #bfdbfe;
+      border-radius:10px;
+      padding:10px 14px;
+      font-size:.78rem;
+      color:var(--blue);
+      text-align:center;
+      font-weight:500;
+    }
+
+    /* settings tab */
+    .settings-body { padding:16px 20px 100px; display:flex; flex-direction:column; gap:12px; }
+    .settings-card {
+      background:white;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      overflow:hidden;
+    }
+    .settings-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 18px;
+      border-bottom:1px solid var(--border);
+      cursor:pointer;
+      transition:background .12s;
+    }
+    .settings-row:last-child { border-bottom:none; }
+    .settings-row:hover { background:var(--off); }
+    .settings-row-label { font-size:.9rem; font-weight:500; }
+    .settings-row-val { font-size:.82rem; color:var(--muted); }
+    .settings-arrow { color:var(--muted); font-size:.9rem; }
+    .settings-section-title {
+      font-size:.7rem; font-weight:700;
+      letter-spacing:.1em; text-transform:uppercase;
+      color:var(--muted);
+      padding:0 4px 6px;
+    }
+    .plan-badge {
+      display:inline-block;
+      padding:3px 10px;
+      border-radius:100px;
+      font-size:.7rem; font-weight:700;
+      letter-spacing:.05em;
+    }
+    .plan-badge.basic { background:#eff6ff; color:var(--blue); }
+    .plan-badge.premium { background:#fff8ed; color:var(--orange-d); }
+
+    /* ─── BOTTOM NAV ────────────────────────────────────── */
+    .bottom-nav {
+      display:flex;
+      background:white;
+      border-top:1px solid var(--border);
+      flex-shrink:0;
+      position:sticky;
+      bottom:0;
+    }
+    .bnav-item {
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:10px 0 8px;
+      cursor:pointer;
+      border:none;
+      background:transparent;
+      transition:color .15s;
+      color:var(--muted);
+      font-size:.62rem;
+      font-weight:600;
+      letter-spacing:.04em;
+      gap:3px;
+    }
+    .bnav-item.active { color:var(--blue); }
+    .bnav-icon { font-size:1.3rem; line-height:1; }
+
+    /* ─── POWERED BY ────────────────────────────────────── */
+    .powered-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      font-size: .62rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 10px 0 4px;
+      flex-shrink: 0;
+    }
+    .powered-footer a {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--blue);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .powered-footer a:hover {
+      color: var(--blue-d);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- ══════════════════════════════════════════════════
+       SCREEN 1: SPLASH
+  ══════════════════════════════════════════════════ -->
+  <div class="screen active" id="splash">
+    <div class="splash-bg"></div>
+    <div class="splash-content">
+      <div class="splash-logo">
+        <img class="splash-brand-logo" src="assets/KLiPD-Logo.png" alt="KLiPD by BMG" width="1080" height="1080" />
+      </div>
+      <div class="splash-shop">
+        <div class="splash-shop-name">Matt's Barbershop</div>
+        <div class="splash-shop-loc">Flemington, NJ</div>
+      </div>
+      <div class="splash-cta">
+        <button class="btn-white" onclick="goTo('login')">Book an Appointment</button>
+        <button class="btn-ghost-white" onclick="goTo('login')">Sign In</button>
+        <div class="powered-by">
+          <span>Powered by</span>
+          <a href="https://www.brandiblemg.com" target="_blank" rel="noopener noreferrer">Brandible Marketing Group</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SCREEN 2: LOGIN
+  ══════════════════════════════════════════════════ -->
+  <div class="screen" id="login">
+    <div class="login-top">
+      <div class="login-logo-small">
+        <img src="assets/KLiPD-Logo.png" alt="KLiPD by BMG" width="1080" height="1080" />
+      </div>
+      <div class="login-title">Welcome Back</div>
+      <div class="login-sub">Sign in to Matt's Barbershop</div>
+    </div>
+    <div class="login-body">
+      <div class="demo-hint">
+        <strong>Demo mode:</strong> Use <strong>customer@demo.com</strong> for the customer view or <strong>admin@demo.com</strong> for the owner dashboard. Any password works.
+      </div>
+      <div class="input-group">
+        <div class="input-label">Email</div>
+        <input class="input-field" id="login-email" type="email" placeholder="you@email.com"/>
+      </div>
+      <div class="input-group">
+        <div class="input-label">Password</div>
+        <input class="input-field" type="password" placeholder="••••••••"/>
+      </div>
+      <button class="btn-blue" onclick="handleLogin()">Sign In</button>
+      <div class="login-divider">or</div>
+      <button class="btn-outline" onclick="goTo('customer-home')">Continue as Guest</button>
+      <div style="text-align:center; font-size:.78rem; color:var(--muted); margin-top:4px; cursor:pointer;">
+        Don't have an account? <span style="color:var(--blue); font-weight:600;">Sign Up</span>
+      </div>
+    </div>
+    <div class="powered-footer">
+      <span>Powered by</span>
+      <a href="https://www.brandiblemg.com" target="_blank" rel="noopener noreferrer">Brandible Marketing Group</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SCREEN 3: CUSTOMER HOME (BOOKING)
+  ══════════════════════════════════════════════════ -->
+  <div class="screen" id="customer-home">
+    <div class="top-nav">
+      <button class="nav-back" onclick="goTo('splash')">‹</button>
+      <div class="nav-logo">
+        <img src="assets/KLiPD-Logo.png" alt="KLiPD by BMG" width="1080" height="1080" />
+      </div>
+      <div class="nav-avatar">M</div>
+    </div>
+    <div class="shop-hero">
+      <div class="shop-hero-row">
+        <div class="shop-icon">MB</div>
+        <div>
+          <div class="shop-hero-name">Matt's Barbershop</div>
+          <div class="shop-hero-sub">Flemington, NJ &nbsp;·&nbsp; 58 Main St</div>
+        </div>
+      </div>
+      <div class="shop-hero-badges">
+        <div class="badge badge-green">● Open Now</div>
+        <div class="badge badge-white">Closes 7 PM</div>
+        <div class="badge badge-white">4 Available</div>
+      </div>
+    </div>
+    <div class="view-toggle">
+      <button class="toggle-btn active" onclick="setCustomerView('layout',this)">Shop Floor</button>
+      <button class="toggle-btn" onclick="setCustomerView('list',this)">All Barbers</button>
+    </div>
+    <div class="layout-legend">
+      <div class="leg-item"><div class="leg-dot av"></div>Available</div>
+      <div class="leg-item"><div class="leg-dot bz"></div>Busy</div>
+      <div class="leg-item"><div class="leg-dot em"></div>Empty</div>
+    </div>
+    <div class="layout-wrap" id="layout-wrap">
+      <div class="layout-canvas" id="customer-canvas">
+        <div class="layout-floor-label">SHOP FLOOR</div>
+      </div>
+    </div>
+    <!-- list view hidden by default -->
+    <div id="list-wrap" style="display:none; padding:12px 20px 100px; display:none; flex-direction:column; gap:9px;"></div>
+    <div class="powered-footer">
+      <span>Powered by</span>
+      <a href="https://www.brandiblemg.com" target="_blank" rel="noopener noreferrer">Brandible Marketing Group</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SCREEN 4: BOOKING CONFIRM
+  ══════════════════════════════════════════════════ -->
+  <div class="screen" id="booking-confirm">
+    <div class="confirm-hero">
+      <div class="confirm-check">✓</div>
+      <div class="confirm-title">You're Booked!</div>
+      <div class="confirm-sub">See you soon at Matt's Barbershop</div>
+    </div>
+    <div class="confirm-card" id="confirm-details"></div>
+    <div class="confirm-actions">
+      <button class="btn-blue" onclick="goTo('customer-home')">Book Another</button>
+      <button class="btn-outline" onclick="goTo('customer-home')">View My Bookings</button>
+    </div>
+    <div class="powered-footer">
+      <span>Powered by</span>
+      <a href="https://www.brandiblemg.com" target="_blank" rel="noopener noreferrer">Brandible Marketing Group</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SCREEN 5: ADMIN HOME
+  ══════════════════════════════════════════════════ -->
+  <div class="screen" id="admin-home">
+    <div class="admin-hero">
+      <div class="admin-greeting">Good Morning, <span>Matt</span> 👋</div>
+      <div class="admin-sub">Tuesday, April 21 &nbsp;·&nbsp; Matt's Barbershop</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">8</div>
+          <div class="stat-label">Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Available</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$340</div>
+          <div class="stat-label">Est. Today</div>
+        </div>
+      </div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="adminTab('appts',this)">Appointments</button>
+      <button class="admin-tab" onclick="adminTab('barbers',this)">Barbers</button>
+      <button class="admin-tab" onclick="adminTab('layout',this)">Layout</button>
+      <button class="admin-tab" onclick="adminTab('settings',this)">Settings</button>
+    </div>
+    <div class="admin-body" id="admin-body"></div>
+    <div class="powered-footer">
+      <span>Powered by</span>
+      <a href="https://www.brandiblemg.com" target="_blank" rel="noopener noreferrer">Brandible Marketing Group</a>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       BARBER POPUP (shared)
+  ══════════════════════════════════════════════════ -->
+  <div class="overlay" id="overlay" onclick="closeSheet()"></div>
+  <div class="bottom-sheet" id="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-barber-row">
+      <div class="sheet-avatar" id="sheet-avatar">M</div>
+      <div>
+        <div class="sheet-name" id="sheet-name">Matt</div>
+        <div class="sheet-bio"  id="sheet-bio">Owner</div>
+        <div class="sheet-next" id="sheet-next">Next: <span>Now</span></div>
+      </div>
+    </div>
+    <div class="sheet-section">Select Service</div>
+    <div class="svc-chips" id="sheet-svcs"></div>
+    <button class="sheet-cta" id="sheet-cta" disabled onclick="confirmBooking()">Select a service to continue</button>
+  </div>
+
+</div><!-- /phone -->
+
+<script>
+/* ─── DATA ──────────────────────────────────────── */
+const SERVICES = [
+  {id:1, name:'Haircut',         dur:30, price:30},
+  {id:2, name:'Haircut + Beard', dur:45, price:45},
+  {id:3, name:'Beard Trim',      dur:20, price:20},
+  {id:4, name:'Shape Up',        dur:15, price:15},
+];
+
+let chairs = [
+  {id:1, name:'Matt',   init:'M', status:'available', bio:'Owner · 12 yrs exp',      next:'Now',      svcs:[1,2,3,4], x:28, y:10},
+  {id:2, name:'Jordan', init:'J', status:'busy',      bio:'Fades & tapers',          next:'2:30 PM',  svcs:[1,2,4],   x:62, y:16},
+  {id:3, name:'Darius', init:'D', status:'available', bio:'Braids & locs expert',    next:'Now',      svcs:[1,3,4],   x:28, y:30},
+  {id:4, name:'Chris',  init:'C', status:'busy',      bio:'Classic cuts',            next:'3:00 PM',  svcs:[1,2],     x:62, y:40},
+  {id:5, name:'',       init:'', status:'empty',      bio:'',                        next:'',         svcs:[],        x:28, y:50},
+  {id:6, name:'Leon',   init:'L', status:'available', bio:'Razor & skin specialist', next:'12:30 PM', svcs:[1,2,3],   x:62, y:58},
+  {id:7, name:'',       init:'', status:'empty',      bio:'',                        next:'',         svcs:[],        x:28, y:70},
+  {id:8, name:'Ray',    init:'R', status:'available', bio:'Cuts & color',            next:'Now',      svcs:[1,2,4],   x:62, y:82},
+];
+
+const APPOINTMENTS = [
+  {time:'9:00', ampm:'AM', customer:'Alex Rivera',   service:'Haircut',         barber:'Matt',   status:'done'},
+  {time:'10:30',ampm:'AM', customer:'James T.',       service:'Haircut + Beard', barber:'Leon',   status:'done'},
+  {time:'11:00',ampm:'AM', customer:'Marcus W.',      service:'Shape Up',        barber:'Darius', status:'confirmed'},
+  {time:'12:00',ampm:'PM', customer:'Tyler B.',       service:'Haircut',         barber:'Ray',    status:'confirmed'},
+  {time:'1:30', ampm:'PM', customer:'Devon P.',       service:'Beard Trim',      barber:'Matt',   status:'upcoming'},
+  {time:'2:30', ampm:'PM', customer:'Chris L.',       service:'Haircut + Beard', barber:'Leon',   status:'upcoming'},
+  {time:'3:00', ampm:'PM', customer:'Nate S.',        service:'Haircut',         barber:'Ray',    status:'upcoming'},
+  {time:'4:30', ampm:'PM', customer:'Jordan M.',      service:'Shape Up',        barber:'Darius', status:'upcoming'},
+];
+
+const BARBERS_ADMIN = [
+  {init:'M', name:'Matt',   role:'Owner',             status:'av'},
+  {init:'J', name:'Jordan', role:'Barber · 5 yrs',    status:'bz'},
+  {init:'D', name:'Darius', role:'Barber · 3 yrs',    status:'av'},
+  {init:'C', name:'Chris',  role:'Barber · 2 yrs',    status:'bz'},
+  {init:'L', name:'Leon',   role:'Senior · 8 yrs',    status:'av'},
+  {init:'R', name:'Ray',    role:'Barber · 4 yrs',    status:'av'},
+];
+
+let selectedChair = null;
+let selectedSvc   = null;
+let editMode      = false;
+
+/* ─── SCREEN ROUTING ────────────────────────────── */
+let currentScreen = 'splash';
+function goTo(id) {
+  const prev = document.getElementById(currentScreen);
+  const next = document.getElementById(id);
+  prev.classList.add('slide-left');
+  prev.classList.remove('active');
+  next.classList.add('active');
+  next.classList.remove('slide-left');
+  currentScreen = id;
+  if (id === 'customer-home') renderCustomerCanvas();
+  if (id === 'admin-home') adminTab('appts', document.querySelector('.admin-tab'));
+}
+
+function handleLogin() {
+  const email = document.getElementById('login-email').value.toLowerCase().trim();
+  if (email.includes('admin')) goTo('admin-home');
+  else goTo('customer-home');
+}
+
+/* ─── CUSTOMER CANVAS ───────────────────────────── */
+function renderCustomerCanvas() {
+  const canvas = document.getElementById('customer-canvas');
+  // remove old chairs
+  canvas.querySelectorAll('.chair').forEach(e => e.remove());
+  const cw = canvas.offsetWidth;
+  const ch = canvas.offsetHeight;
+
+  chairs.forEach(c => {
+    const el = document.createElement('div');
+    el.className = `chair ${c.status}`;
+    if (c.id === selectedChair) el.classList.add('selected');
+    el.style.left = c.x + '%';
+    el.style.top  = (c.y / 100 * ch) + 'px';
+
+    if (c.status !== 'empty') {
+      el.innerHTML = `<div class="chair-init">${c.init}</div><div class="chair-lbl">${c.name}</div>`;
+    } else {
+      el.innerHTML = `<div class="chair-init">+</div>`;
+    }
+
+    if (c.status === 'available') {
+      el.addEventListener('click', () => openSheet(c.id));
+    }
+    canvas.appendChild(el);
+  });
+
+  renderListView();
+}
+
+function setCustomerView(v, btn) {
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('layout-wrap').style.display  = v === 'layout' ? 'block' : 'none';
+  const lw = document.getElementById('list-wrap');
+  lw.style.display = v === 'list' ? 'flex' : 'none';
+}
+
+function renderListView() {
+  const wrap = document.getElementById('list-wrap');
+  wrap.innerHTML = '';
+  wrap.style.flexDirection = 'column';
+  chairs.filter(c => c.status !== 'empty').forEach(c => {
+    const el = document.createElement('div');
+    el.style.cssText = `background:white;border-radius:14px;border:1.5px solid ${c.status==='available'?'#bfdbfe':'#fca5a5'};padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:${c.status==='available'?'pointer':'default'};opacity:${c.status==='busy'?.6:1};`;
+    el.innerHTML = `
+      <div style="width:42px;height:42px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:1.1rem;font-weight:700;color:white;flex-shrink:0;">${c.init}</div>
+      <div style="flex:1;">
+        <div style="font-weight:600;font-size:.9rem;">${c.name}</div>
+        <div style="font-size:.75rem;color:var(--muted);margin-top:2px;">${c.bio}</div>
+      </div>
+      <div style="font-size:.72rem;font-weight:600;color:${c.status==='available'?'var(--green)':'#f87171'};">${c.status==='available'?'● Now':'● Busy'}</div>`;
+    if (c.status === 'available') el.onclick = () => openSheet(c.id);
+    wrap.appendChild(el);
+  });
+}
+
+/* ─── BARBER SHEET ──────────────────────────────── */
+function openSheet(chairId) {
+  const c = chairs.find(x => x.id === chairId);
+  selectedChair = chairId;
+  selectedSvc   = null;
+  renderCustomerCanvas();
+
+  document.getElementById('sheet-avatar').textContent = c.init;
+  document.getElementById('sheet-name').textContent   = c.name;
+  document.getElementById('sheet-bio').textContent    = c.bio;
+  document.getElementById('sheet-next').innerHTML     = `Next slot: <span>${c.next}</span>`;
+
+  const svcsEl = document.getElementById('sheet-svcs');
+  svcsEl.innerHTML = '';
+  c.svcs.forEach(sid => {
+    const svc = SERVICES.find(s => s.id === sid);
+    const chip = document.createElement('div');
+    chip.className = 'svc-chip';
+    chip.textContent = `${svc.name} · $${svc.price}`;
+    chip.onclick = () => {
+      selectedSvc = sid;
+      document.querySelectorAll('.svc-chip').forEach(ch => ch.classList.remove('selected'));
+      chip.classList.add('selected');
+      const cta = document.getElementById('sheet-cta');
+      cta.disabled = false;
+      cta.textContent = `Book ${svc.name} · $${svc.price} →`;
+    };
+    svcsEl.appendChild(chip);
+  });
+
+  document.getElementById('sheet-cta').disabled = true;
+  document.getElementById('sheet-cta').textContent = 'Select a service to continue';
+  document.getElementById('bottom-sheet').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeSheet() {
+  document.getElementById('bottom-sheet').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function confirmBooking() {
+  const c   = chairs.find(x => x.id === selectedChair);
+  const svc = SERVICES.find(s => s.id === selectedSvc);
+  closeSheet();
+
+  const times = ['10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','1:00 PM','1:30 PM'];
+  const time  = times[Math.floor(Math.random()*times.length)];
+
+  document.getElementById('confirm-details').innerHTML = `
+    <div class="confirm-row"><span class="confirm-row-label">Barber</span><span class="confirm-row-value">${c.name}</span></div>
+    <div class="confirm-row"><span class="confirm-row-label">Service</span><span class="confirm-row-value">${svc.name}</span></div>
+    <div class="confirm-row"><span class="confirm-row-label">Duration</span><span class="confirm-row-value">${svc.dur} min</span></div>
+    <div class="confirm-row"><span class="confirm-row-label">Time</span><span class="confirm-row-value">${time}</span></div>
+    <div class="confirm-row"><span class="confirm-row-label">Price</span><span class="confirm-row-value" style="color:var(--blue);">$${svc.price}</span></div>
+    <div class="confirm-row"><span class="confirm-row-label">Shop</span><span class="confirm-row-value">Matt's Barbershop</span></div>`;
+
+  goTo('booking-confirm');
+}
+
+/* ─── ADMIN TABS ────────────────────────────────── */
+function adminTab(tab, btn) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const body = document.getElementById('admin-body');
+
+  if (tab === 'appts') {
+    body.innerHTML = `<div class="appt-list">${APPOINTMENTS.map((a,i) => `
+      <div class="appt-card" style="animation-delay:${i*.04}s">
+        <div class="appt-time-block">
+          <div class="appt-time">${a.time}</div>
+          <div class="appt-ampm">${a.ampm}</div>
+        </div>
+        <div class="appt-divider"></div>
+        <div>
+          <div class="appt-customer">${a.customer}</div>
+          <div class="appt-detail">${a.service} · ${a.barber}</div>
+        </div>
+        <div class="appt-badge ${a.status}">${a.status}</div>
+      </div>`).join('')}</div>`;
+  }
+
+  else if (tab === 'barbers') {
+    body.innerHTML = `<div class="barber-mgmt">${BARBERS_ADMIN.map((b,i) => `
+      <div class="barber-row" style="animation-delay:${i*.05}s">
+        <div class="barber-row-avatar">${b.init}</div>
+        <div>
+          <div class="barber-row-name">${b.name}</div>
+          <div class="barber-row-role">${b.role}</div>
+        </div>
+        <div class="barber-status-dot ${b.status}"></div>
+      </div>`).join('')}
+      <button class="add-btn">+ Add Barber</button>
+    </div>`;
+  }
+
+  else if (tab === 'layout') {
+    body.innerHTML = `<div class="layout-admin">
+      <div class="edit-hint-bar">Drag chairs to match your real shop floor layout</div>
+      <div style="margin-top:12px;" class="layout-admin-canvas" id="admin-canvas">
+        <div class="layout-floor-label">SHOP FLOOR</div>
+      </div>
+      <button class="btn-blue" style="width:100%;padding:13px;font-size:.88rem;" onclick="alert('Layout saved! (Connect to Supabase to persist)')">Save Layout</button>
+    </div>`;
+    renderAdminCanvas();
+  }
+
+  else if (tab === 'settings') {
+    body.innerHTML = `<div class="settings-body">
+      <div class="settings-section-title">Shop Details</div>
+      <div class="settings-card">
+        <div class="settings-row"><span class="settings-row-label">Shop Name</span><div style="display:flex;align-items:center;gap:8px;"><span class="settings-row-val">Matt's Barbershop</span><span class="settings-arrow">›</span></div></div>
+        <div class="settings-row"><span class="settings-row-label">Address</span><div style="display:flex;align-items:center;gap:8px;"><span class="settings-row-val">58 Main St</span><span class="settings-arrow">›</span></div></div>
+        <div class="settings-row"><span class="settings-row-label">Hours</span><div style="display:flex;align-items:center;gap:8px;"><span class="settings-row-val">9AM – 7PM</span><span class="settings-arrow">›</span></div></div>
+        <div class="settings-row"><span class="settings-row-label">Phone</span><div style="display:flex;align-items:center;gap:8px;"><span class="settings-row-val">(908) 555-0142</span><span class="settings-arrow">›</span></div></div>
+      </div>
+      <div class="settings-section-title">Branding</div>
+      <div class="settings-card">
+        <div class="settings-row"><span class="settings-row-label">Logo</span><div style="display:flex;align-items:center;gap:8px;"><span class="settings-row-val">Uploaded</span><span class="settings-arrow">›</span></div></div>
+        <div class="settings-row"><span class="settings-row-label">Primary Color</span><div style="display:flex;align-items:center;gap:8px;"><div style="width:16px;height:16px;border-radius:4px;background:#1847E8;"></div><span class="settings-arrow">›</span></div></div>
+      </div>
+      <div class="settings-section-title">Plan</div>
+      <div class="settings-card">
+        <div class="settings-row"><span class="settings-row-label">Current Plan</span><span class="plan-badge basic">Basic</span></div>
+        <div class="settings-row" style="background:#fff8ed;"><span class="settings-row-label" style="color:var(--orange-d);font-weight:600;">Upgrade to Premium</span><span class="settings-arrow" style="color:var(--orange);">›</span></div>
+      </div>
+      <div class="settings-section-title">Account</div>
+      <div class="settings-card">
+        <div class="settings-row"><span class="settings-row-label">Notifications</span><span class="settings-arrow">›</span></div>
+        <div class="settings-row" onclick="goTo('splash')"><span class="settings-row-label" style="color:var(--danger);">Sign Out</span></div>
+      </div>
+    </div>`;
+  }
+}
+
+/* ─── ADMIN CANVAS ──────────────────────────────── */
+function renderAdminCanvas() {
+  const canvas = document.getElementById('admin-canvas');
+  if (!canvas) return;
+  canvas.querySelectorAll('.chair').forEach(e => e.remove());
+  const cw = canvas.offsetWidth;
+  const ch = canvas.offsetHeight;
+
+  chairs.forEach(c => {
+    const el = document.createElement('div');
+    el.className = `chair ${c.status}`;
+    el.style.cssText += 'cursor:grab;';
+    el.style.left = c.x + '%';
+    el.style.top  = (c.y / 100 * ch * 1.1) + 'px';
+    if (c.status !== 'empty') {
+      el.innerHTML = `<div class="chair-init">${c.init}</div><div class="chair-lbl">${c.name}</div>`;
+    } else {
+      el.innerHTML = `<div class="chair-init" style="font-size:.75rem;color:var(--border);">+</div>`;
+    }
+    setupAdminDrag(el, c, canvas);
+    canvas.appendChild(el);
+  });
+}
+
+function setupAdminDrag(el, ch, canvas) {
+  let sx, sy, sl, st, dragging = false;
+  function start(e) {
+    e.preventDefault();
+    const t = e.touches ? e.touches[0] : e;
+    const r = el.getBoundingClientRect();
+    const cr = canvas.getBoundingClientRect();
+    sx = t.clientX; sy = t.clientY;
+    sl = r.left + r.width/2 - cr.left;
+    st = r.top  + r.height/2 - cr.top;
+    dragging = true;
+    el.classList.add('dragging');
+    el.style.zIndex = 999;
+  }
+  function move(e) {
+    if (!dragging) return;
+    e.preventDefault();
+    const t = e.touches ? e.touches[0] : e;
+    const cr = canvas.getBoundingClientRect();
+    const nl = Math.max(34, Math.min(cr.width-34,  sl + t.clientX - sx));
+    const nt = Math.max(34, Math.min(cr.height-34, st + t.clientY - sy));
+    el.style.left = (nl/cr.width*100)+'%';
+    el.style.top  = nt+'px';
+  }
+  function end() {
+    if (!dragging) return;
+    dragging = false;
+    el.classList.remove('dragging');
+    el.style.zIndex = '';
+    ch.x = parseFloat(el.style.left);
+    const cr = canvas.getBoundingClientRect();
+    ch.y = parseFloat(el.style.top) / cr.height * 100;
+  }
+  el.addEventListener('mousedown', start);
+  el.addEventListener('touchstart', start, {passive:false});
+  window.addEventListener('mousemove', move);
+  window.addEventListener('touchmove', move, {passive:false});
+  window.addEventListener('mouseup', end);
+  window.addEventListener('touchend', end);
+}
+
+/* ─── INIT ──────────────────────────────────────── */
+window.addEventListener('load', () => {
+  // auto-advance splash after 2.5s
+  setTimeout(() => {
+    if (currentScreen === 'splash') {
+      // stay on splash, let user tap
+    }
+  }, 2500);
+});
+window.addEventListener('resize', () => {
+  if (currentScreen === 'customer-home') renderCustomerCanvas();
+});
+</script>
+</body>
+</html>

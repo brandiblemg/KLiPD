@@ -1,0 +1,119 @@
+/* ════════════════════════════════════════════════════
+   KLiPD by BMG — Brand Tokens
+   Single source of truth for all UI styling.
+   Import this file at the root of every project.
+   ════════════════════════════════════════════════════ */
+
+:root {
+
+  /* ── CORE BRAND COLORS ──────────────────────────── */
+  --klipd-blue:        #1A56FF;   /* Primary — logo background, CTAs, nav */
+  --klipd-blue-dark:   #1238CC;   /* Hover states, pressed buttons         */
+  --klipd-blue-light:  #2F6AFF;   /* Gradients, highlights                 */
+  --klipd-blue-pale:   #EEF3FF;   /* Backgrounds, chips, subtle fills      */
+
+  --klipd-orange:      #F5A800;   /* Accent — i-dot, selected states       */
+  --klipd-orange-dark: #D48C00;   /* Hover on orange elements              */
+  --klipd-orange-pale: #FFF8E6;   /* Light accent backgrounds              */
+
+  --klipd-white:       #FFFFFF;   /* Wordmark, icon, card surfaces         */
+  --klipd-off-white:   #F5F7FF;   /* App background, off-white fills       */
+
+  /* ── NEUTRALS ───────────────────────────────────── */
+  --klipd-text:        #0D1B4B;   /* Primary text — deep navy              */
+  --klipd-text-muted:  #7A88B8;   /* Secondary text, labels, captions      */
+  --klipd-border:      #DDE3F7;   /* Card borders, dividers, inputs        */
+  --klipd-surface:     #FFFFFF;   /* Card and sheet backgrounds            */
+
+  /* ── STATUS COLORS ──────────────────────────────── */
+  --klipd-green:       #22C55E;   /* Available, confirmed, success         */
+  --klipd-red:         #EF4444;   /* Busy, error, destructive              */
+  --klipd-yellow:      #FBBF24;   /* Warning, pending                      */
+
+  /* ── TYPOGRAPHY ─────────────────────────────────── */
+  --font-display:      'Barlow Condensed', sans-serif;  /* Headers, logo wordmark, stats */
+  --font-body:         'DM Sans', sans-serif;           /* All body copy, UI text        */
+
+  --text-xs:    0.65rem;   /* 10px — labels, badges, captions  */
+  --text-sm:    0.75rem;   /* 12px — secondary info            */
+  --text-base:  0.875rem;  /* 14px — body default              */
+  --text-md:    1rem;      /* 16px — standard UI               */
+  --text-lg:    1.125rem;  /* 18px — section headers           */
+  --text-xl:    1.375rem;  /* 22px — screen titles             */
+  --text-2xl:   1.75rem;   /* 28px — hero text                 */
+  --text-3xl:   2.25rem;   /* 36px — display                   */
+
+  /* ── SPACING ────────────────────────────────────── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+
+  /* ── RADIUS ─────────────────────────────────────── */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ── SHADOWS ────────────────────────────────────── */
+  --shadow-sm:  0 2px 8px  rgba(26, 86, 255, 0.08);
+  --shadow-md:  0 4px 20px rgba(26, 86, 255, 0.12);
+  --shadow-lg:  0 8px 40px rgba(26, 86, 255, 0.18);
+  --shadow-card: 0 1px 4px rgba(13, 27, 75, 0.06);
+
+  /* ── TRANSITIONS ────────────────────────────────── */
+  --transition-fast:   0.12s ease;
+  --transition-base:   0.2s ease;
+  --transition-slow:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Z-INDEX SCALE ──────────────────────────────── */
+  --z-base:     1;
+  --z-nav:      100;
+  --z-overlay:  290;
+  --z-sheet:    300;
+  --z-modal:    400;
+  --z-toast:    500;
+}
+
+/* ── PLAN-SPECIFIC ACCENTS ──────────────────────────
+   Override these per shop deployment via shop config  */
+:root {
+  --shop-primary:   var(--klipd-blue);    /* Replace with shop's brand color */
+  --shop-secondary: var(--klipd-orange);  /* Replace with shop's accent       */
+}
+
+/* ── UTILITY CLASSES ────────────────────────────────
+   Quick-use helpers for common patterns               */
+
+.text-blue   { color: var(--klipd-blue); }
+.text-orange { color: var(--klipd-orange); }
+.text-muted  { color: var(--klipd-text-muted); }
+.bg-blue     { background: var(--klipd-blue); }
+.bg-pale     { background: var(--klipd-blue-pale); }
+
+.badge-available {
+  background: #ECFDF5;
+  color: #16A34A;
+  border: 1px solid #BBF7D0;
+}
+.badge-busy {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+.badge-confirmed {
+  background: var(--klipd-blue-pale);
+  color: var(--klipd-blue);
+  border: 1px solid #BFDBFE;
+}
+.badge-premium {
+  background: var(--klipd-orange-pale);
+  color: var(--klipd-orange-dark);
+  border: 1px solid #FDE68A;
+}

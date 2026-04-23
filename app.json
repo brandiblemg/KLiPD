@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "KLiPD",
+    "slug": "klipd",
+    "scheme": "klipd",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/KLiPD-Logo.png",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
